@@ -1,15 +1,23 @@
 # SPADE-FL experiments (Google Colab)
 
-Experimental validation of SPADE-FL on the public **BODMAS** dataset ([whyisyoung/BODMAS](https://github.com/whyisyoung/BODMAS), Yang et al., DLS 2021) against existing ML detectors. All notebooks run on **Google Colab**. Nothing is meant to run locally.
+Experimental validation of SPADE-FL on the public **BODMAS** dataset ([whyisyoung/BODMAS](https://github.com/whyisyoung/BODMAS), Yang et al., DLS 2021) against existing ML detectors. All notebooks run on **Google Colab**. Nothing is meant to run locally. Results and verdicts per paper claim are tracked in [`docs/experiment-results.md`](../docs/experiment-results.md).
+
+## Roadmap (Must-haves, strict order)
+| Phase | Work | Milestone | Status |
+|---|---|---|---|
+| 0 | Run 01–04 with `QUICK=True`, fix bugs, full runs; LightGBM calibration vs BODMAS paper | — | ⏳ waiting for Colab runs |
+| 1 | 5 seeds (mean ± std), equal-budget tuning, monthly temporal evaluation (TESSERACT AUT) | — | not started |
+| 2 | `05_ember2018`, `06_ember2024` (+ evasive challenge set) | **M1: thesis-ready** | not started |
+| 3 | `07_adversarial_pgd`, `08_fmfm_malmem` (CIC-MalMem-2022), `09_eadml_xai_baseline` | **M2: journal-ready** | not started; 09 needs the EADML-XAI paper/spec |
 
 | # | Notebook | Paper claim it tests | Open |
 |---|---|---|---|
-| 01 | `01_bodmas_baselines.ipynb` | Table 2: baselines (LogReg, RF, XGBoost, LightGBM-EMBER, MLP), random + temporal split | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/worktree-init-claude-md/experiments/notebooks/01_bodmas_baselines.ipynb) |
-| 02 | `02_distilspade_vs_baselines.ipynb` | DistilSPADE classifier (2.3 MB) + McNemar / bootstrap tests vs 01 | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/worktree-init-claude-md/experiments/notebooks/02_distilspade_vs_baselines.ipynb) |
-| 03 | `03_fedmaml_dp_epsilon_sweep.ipynb` | Table 6: FedMAML-DP accuracy vs ε (5 non-IID clients, 500 rounds), plus a check of σ=1.1 ↔ ε=2.0 | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/worktree-init-claude-md/experiments/notebooks/03_fedmaml_dp_epsilon_sweep.ipynb) |
-| 04 | `04_szst_zero_shot.ipynb` | Table 4: zero-shot on 15 held-out families, vs baselines trained on the same seen-only data | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/worktree-init-claude-md/experiments/notebooks/04_szst_zero_shot.ipynb) |
+| 01 | `01_bodmas_baselines.ipynb` | Table 2: baselines (LogReg, RF, XGBoost, LightGBM-EMBER, MLP), random + temporal split | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/main/experiments/notebooks/01_bodmas_baselines.ipynb) |
+| 02 | `02_distilspade_vs_baselines.ipynb` | DistilSPADE classifier (2.3 MB) + McNemar / bootstrap tests vs 01 | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/main/experiments/notebooks/02_distilspade_vs_baselines.ipynb) |
+| 03 | `03_fedmaml_dp_epsilon_sweep.ipynb` | Table 6: FedMAML-DP accuracy vs ε (5 non-IID clients, 500 rounds), plus a check of σ=1.1 ↔ ε=2.0 | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/main/experiments/notebooks/03_fedmaml_dp_epsilon_sweep.ipynb) |
+| 04 | `04_szst_zero_shot.ipynb` | Table 4: zero-shot on 15 held-out families, vs baselines trained on the same seen-only data | [Colab](https://colab.research.google.com/github/gargraman/prashant-phd/blob/main/experiments/notebooks/04_szst_zero_shot.ipynb) |
 
-Links point at branch `worktree-init-claude-md`. After merging, replace it with `main` in the URLs. A private repo needs one-time GitHub authorisation in Colab.
+Links point at `main`. A private repo needs one-time GitHub authorisation in Colab.
 
 ## How to run
 1. Open a notebook from the links above. Pick **Runtime → Change runtime type → T4 GPU**.
