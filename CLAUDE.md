@@ -17,6 +17,9 @@ A PhD research repo. It holds:
 - Data and results live in Google Drive (`MyDrive/spade-fl/{data,results}`) and are gitignored. Every training loop caches per-model results as JSON so a Colab disconnect only needs a re-run.
 - Notebook code uses single-quoted Python strings only, which keeps the hand-written notebook JSON free of escapes.
 - Commit and push only as `gargraman <r.m.garg@gmail.com>`, using gargraman's gh token.
+- Work follows the phased roadmap in `experiments/README.md` (Phases 0→3, Must-haves only, strict order; M1 = thesis-ready, M2 = journal-ready). Don't start a phase before the previous one is verified on Colab.
+- `docs/experiment-results.md` is the results tracker. Fill "ours" cells **only** from Colab outputs the user pastes back, never from expectations. Mark a paper claim *supported* only if SPADE-FL-lite beats the tuned baselines with McNemar p<0.05 across seeds.
+- With every change, update the README roadmap/scope tables, the results tracker, this file (if conventions change) and the PR checklist together.
 
 Any new docs (summaries, reviews, slides, diagrams) are derived from the `.docx` and belong under `docs/`.
 
