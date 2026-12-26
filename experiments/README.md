@@ -1,6 +1,14 @@
 # SPADE-FL experiments (Google Colab)
 
-Experimental validation of SPADE-FL on the public **BODMAS** dataset ([whyisyoung/BODMAS](https://github.com/whyisyoung/BODMAS), Yang et al., DLS 2021) against existing ML detectors. All notebooks run on **Google Colab**. Nothing is meant to run locally.
+Experimental validation of SPADE-FL on the public **BODMAS** dataset ([whyisyoung/BODMAS](https://github.com/whyisyoung/BODMAS), Yang et al., DLS 2021) against existing ML detectors. All notebooks run on **Google Colab**. Nothing is meant to run locally. Results and verdicts per paper claim are tracked in [`docs/experiment-results.md`](../docs/experiment-results.md).
+
+## Roadmap (Must-haves, strict order)
+| Phase | Work | Milestone | Status |
+|---|---|---|---|
+| 0 | Run 01–04 with `QUICK=True`, fix bugs, full runs; LightGBM calibration vs BODMAS paper | — | ⏳ waiting for Colab runs |
+| 1 | 5 seeds (mean ± std), equal-budget tuning, monthly temporal evaluation (TESSERACT AUT) | — | not started |
+| 2 | `05_ember2018`, `06_ember2024` (+ evasive challenge set) | **M1: thesis-ready** | not started |
+| 3 | `07_adversarial_pgd`, `08_fmfm_malmem` (CIC-MalMem-2022), `09_eadml_xai_baseline` | **M2: journal-ready** | not started; 09 needs the EADML-XAI paper/spec |
 
 | # | Notebook | Paper claim it tests | Open |
 |---|---|---|---|
