@@ -4,10 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A document repo, not a code repo — there is nothing to build, lint, or test. It holds:
+A PhD research repo. It holds:
 
 - `Paper-phd.docx` — the **source of truth**: the PhD paper *"Design and Evaluation of an AI-Based Framework for Endpoint Malware Detection"* (Prashant Kumar, Dr. Jimmy Singla, Lovely Professional University), proposing the **SPADE-FL** framework.
 - `docs/SPADE-FL-Explained.md` — a derived, plain-language explainer + critical review of the paper, with mermaid diagrams.
+- `experiments/notebooks/*.ipynb` — Colab notebooks that validate SPADE-FL on the BODMAS dataset against existing ML baselines. See `experiments/README.md` for run order, scope and the Colab links.
+
+## Experiments: Colab only
+
+- **Never execute anything locally** (no training, smoke tests, data processing or notebook conversion). All runs happen on Google Colab. Author `.ipynb` files directly and let the user run them, then read the outputs they paste back. There is no local test/lint/build step.
+- Notebooks are self-contained, and each one repeats the setup/download/split cells on purpose. Keep the split code **identical** across 01–03 (same `SEED`, `TEST_FRAC`, `train_test_split` call), because notebook 02 pairs its predictions with 01's by test index.
+- Data and results live in Google Drive (`MyDrive/spade-fl/{data,results}`) and are gitignored. Every training loop caches per-model results as JSON so a Colab disconnect only needs a re-run.
+- Notebook code uses single-quoted Python strings only, which keeps the hand-written notebook JSON free of escapes.
+- Commit and push only as `gargraman <r.m.garg@gmail.com>`, using gargraman's gh token.
 
 Any new docs (summaries, reviews, slides, diagrams) are derived from the `.docx` and belong under `docs/`.
 
