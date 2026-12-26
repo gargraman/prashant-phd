@@ -1,0 +1,10 @@
+# datasets and run outputs live in Google Drive, never in git
+experiments/data/
+experiments/results/
+spade-fl/
+# local tooling
+.venv/
+uv.lock
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
